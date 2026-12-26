@@ -8,13 +8,34 @@ Includes retry logic with exponential backoff and pre-caching functionality.
 
 import hashlib
 import os
+import sys
 import json
 import time
 import random
 from pathlib import Path
-from typing import Optional, Dict, List
-from functools import wraps
+from typing import Optional, Dict, List, Callable
 import logging
+
+# Add parent directory to path to import shared utilities
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+
+try:
+    from utils.retry import RetryConfig
+except ImportError:
+    # Fallback if utils not available
+    from dataclasses import dataclass, field
+    from typing import Tuple, Type
+
+    @dataclass
+    class RetryConfig:
+        """Configuration for retry behavior."""
+        max_retries: int = 4
+        base_delay: float = 2.0
+        max_delay: float = 60.0
+        exponential_base: float = 2.0
+        retryable_exceptions: Tuple[Type[Exception], ...] = field(
+            default_factory=lambda: (ConnectionError, TimeoutError, OSError)
+        )
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -31,48 +52,12 @@ except ImportError:
     logger.warning("gTTS not available. Audio generation will be disabled.")
 
 
-def retry_with_backoff(max_retries: int = 3, base_delay: float = 1.0, max_delay: float = 60.0):
-    """
-    Decorator for retry logic with exponential backoff.
-
-    Args:
-        max_retries: Maximum number of retry attempts
-        base_delay: Initial delay in seconds
-        max_delay: Maximum delay between retries
-    """
-    def decorator(func):
-        @wraps(func)
-        def wrapper(*args, **kwargs):
-            last_exception = None
-
-            for attempt in range(max_retries + 1):
-                try:
-                    return func(*args, **kwargs)
-                except (gTTSError, ConnectionError, TimeoutError) as e:
-                    last_exception = e
-
-                    if attempt < max_retries:
-                        # Exponential backoff with jitter
-                        delay = min(base_delay * (2 ** attempt) + random.uniform(0, 1), max_delay)
-                        logger.warning(
-                            f"gTTS request failed (attempt {attempt + 1}/{max_retries + 1}): {e}. "
-                            f"Retrying in {delay:.1f}s..."
-                        )
-                        time.sleep(delay)
-                    else:
-                        logger.error(f"gTTS request failed after {max_retries + 1} attempts: {e}")
-
-            raise last_exception
-        return wrapper
-    return decorator
-
-
 class AudioService:
     """Service for generating and managing audio files with retry logic."""
 
     # Default retry configuration
-    DEFAULT_MAX_RETRIES = 3
-    DEFAULT_BASE_DELAY = 1.0
+    DEFAULT_MAX_RETRIES = 4
+    DEFAULT_BASE_DELAY = 2.0
     DEFAULT_MAX_DELAY = 60.0
 
     def __init__(self, cache_dir: str = "audio_cache",
@@ -121,17 +106,38 @@ class AudioService:
             time.sleep(self._min_request_interval - elapsed)
         self._last_request_time = time.time()
 
-    def _generate_with_retry(self, text: str, cache_path: Path, slow: bool = False) -> Optional[str]:
+    def generate_audio(self, text: str, audio_type: str = "words",
+                       slow: bool = False, force: bool = False) -> Optional[str]:
         """
-        Generate audio with retry logic.
+        Generate audio for text with retry logic and caching.
 
         Args:
-            text: Text to convert to speech
-            cache_path: Path to save the audio file
+            text: The text to convert to speech
+            audio_type: Type of audio (words, sentences, phrases)
             slow: Whether to generate slow speech
+            force: Force regeneration even if cached
 
         Returns:
             Path to the audio file, or None if generation failed
+        """
+        if not GTTS_AVAILABLE:
+            logger.warning("gTTS not available")
+            return None
+
+        cache_path = self._get_cache_path(text, audio_type)
+
+        # Return cached version if available
+        if cache_path.exists() and not force:
+            return str(cache_path)
+
+        # Use retry logic for network call
+        return self._generate_with_retry(text, cache_path, slow)
+
+    def _generate_with_retry(self, text: str, cache_path: Path, slow: bool) -> Optional[str]:
+        """
+        Internal method to generate audio with retry logic.
+
+        Uses exponential backoff with jitter for 429 and other errors.
         """
         last_exception = None
 
@@ -177,32 +183,6 @@ class AudioService:
 
         return None
 
-    def generate_audio(self, text: str, audio_type: str = "words",
-                       slow: bool = False, force: bool = False) -> Optional[str]:
-        """
-        Generate audio for text with retry logic and caching.
-
-        Args:
-            text: The text to convert to speech
-            audio_type: Type of audio (words, sentences, phrases)
-            slow: Whether to generate slow speech
-            force: Force regeneration even if cached
-
-        Returns:
-            Path to the audio file, or None if generation failed
-        """
-        if not GTTS_AVAILABLE:
-            logger.warning("gTTS not available")
-            return None
-
-        cache_path = self._get_cache_path(text, audio_type)
-
-        # Return cached version if available
-        if cache_path.exists() and not force:
-            return str(cache_path)
-
-        return self._generate_with_retry(text, cache_path, slow)
-
     def generate_word_audio(self, word: str, slow: bool = True) -> Optional[str]:
         """Generate audio for a single word (slower for learning)."""
         return self.generate_audio(word, audio_type="words", slow=slow)
@@ -241,14 +221,29 @@ class AudioService:
 
         return results
 
-    def precache_vocabulary(self, words_json_path: str,
-                           delay_between: float = 0.5,
-                           skip_existing: bool = True) -> Dict[str, any]:
+    def precache_vocabulary(
+        self,
+        words: List[Dict] = None,
+        words_json_path: str = None,
+        audio_type: str = "words",
+        slow: bool = True,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+        priority_limit: Optional[int] = None,
+        delay_between: float = 0.5,
+        skip_existing: bool = True,
+    ) -> Dict[str, any]:
         """
-        Pre-cache audio for all vocabulary words from words.json.
+        Pre-cache audio for vocabulary words.
+
+        Can accept either a list of word dictionaries or a path to words.json.
 
         Args:
-            words_json_path: Path to words.json file
+            words: List of word dictionaries with 'bashkir' key
+            words_json_path: Path to words.json file (alternative to words)
+            audio_type: Type of audio to generate
+            slow: Whether to use slow speech
+            progress_callback: Optional callback(completed, total) for progress
+            priority_limit: Optional limit to cache only top N words by frequency
             delay_between: Delay between requests in seconds
             skip_existing: Skip words that already have cached audio
 
@@ -263,39 +258,58 @@ class AudioService:
             'failed_words': []
         }
 
-        try:
-            with open(words_json_path, 'r', encoding='utf-8') as f:
-                words = json.load(f)
-        except Exception as e:
-            logger.error(f"Failed to load words.json: {e}")
+        # Load words from JSON if path provided
+        if words_json_path and not words:
+            try:
+                with open(words_json_path, 'r', encoding='utf-8') as f:
+                    words = json.load(f)
+            except Exception as e:
+                logger.error(f"Failed to load words.json: {e}")
+                return stats
+
+        if not words:
+            logger.error("No words provided for pre-caching")
             return stats
 
-        stats['total_words'] = len(words)
+        # Sort by frequency rank if available
+        sorted_words = sorted(words, key=lambda w: w.get('frequency_rank', 999))
 
-        for i, word_entry in enumerate(words):
-            bashkir_word = word_entry.get('bashkir', '')
-            if not bashkir_word:
+        if priority_limit:
+            sorted_words = sorted_words[:priority_limit]
+
+        stats['total_words'] = len(sorted_words)
+
+        logger.info(f"Starting precache of {len(sorted_words)} vocabulary items...")
+
+        for i, word_data in enumerate(sorted_words):
+            text = word_data.get('bashkir', '')
+            if not text:
                 continue
 
-            cache_path = self._get_cache_path(bashkir_word, "words")
+            cache_path = self._get_cache_path(text, audio_type)
 
             # Skip if already cached
             if skip_existing and cache_path.exists():
                 stats['skipped'] += 1
+                if progress_callback:
+                    progress_callback(i + 1, len(sorted_words))
                 continue
 
-            logger.info(f"Pre-caching ({i + 1}/{len(words)}): {bashkir_word}")
+            logger.info(f"Pre-caching ({i + 1}/{len(sorted_words)}): {text}")
 
-            result = self.generate_audio(bashkir_word, audio_type="words", slow=True)
+            result = self.generate_audio(text, audio_type, slow=slow)
 
             if result:
                 stats['generated'] += 1
             else:
                 stats['failed'] += 1
-                stats['failed_words'].append(bashkir_word)
+                stats['failed_words'].append(text)
+
+            if progress_callback:
+                progress_callback(i + 1, len(sorted_words))
 
             # Rate limiting
-            if i < len(words) - 1:
+            if i < len(sorted_words) - 1:
                 time.sleep(delay_between)
 
         logger.info(
@@ -304,6 +318,30 @@ class AudioService:
         )
 
         return stats
+
+    def get_uncached_words(self, words: List, audio_type: str = "words") -> List:
+        """
+        Get list of words that don't have cached audio.
+
+        Args:
+            words: List of word strings or word dictionaries with 'bashkir' key
+            audio_type: Type of audio to check
+
+        Returns:
+            List of words that need audio generation
+        """
+        uncached = []
+        for word in words:
+            if isinstance(word, dict):
+                text = word.get('bashkir', '')
+            else:
+                text = word
+
+            if text:
+                cache_path = self._get_cache_path(text, audio_type)
+                if not cache_path.exists():
+                    uncached.append(word)
+        return uncached
 
     def get_audio_path(self, text: str, audio_type: str = "words") -> Optional[str]:
         """Get the audio file path if it exists."""
@@ -316,10 +354,6 @@ class AudioService:
         """Check if audio for text is already cached."""
         cache_path = self._get_cache_path(text, audio_type)
         return cache_path.exists()
-
-    def get_uncached_words(self, words: List[str], audio_type: str = "words") -> List[str]:
-        """Get list of words that don't have cached audio."""
-        return [w for w in words if not self.is_cached(w, audio_type)]
 
     def clear_cache(self, audio_type: Optional[str] = None):
         """
@@ -437,7 +471,7 @@ def precache_all_vocabulary(words_json_path: str = None, cache_dir: str = "audio
         words_json_path = module_dir / "data" / "words.json"
 
     service = AudioService(cache_dir)
-    stats = service.precache_vocabulary(str(words_json_path))
+    stats = service.precache_vocabulary(words_json_path=str(words_json_path))
 
     return stats
 
@@ -481,7 +515,7 @@ if __name__ == "__main__":
             print(f"Error: words.json not found at {words_path}")
             exit(1)
 
-        stats = service.precache_vocabulary(str(words_path), delay_between=args.delay)
+        stats = service.precache_vocabulary(words_json_path=str(words_path), delay_between=args.delay)
         print(f"\nResults:")
         print(f"  Total words: {stats['total_words']}")
         print(f"  Generated: {stats['generated']}")
