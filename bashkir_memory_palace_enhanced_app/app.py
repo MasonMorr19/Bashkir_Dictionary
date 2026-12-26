@@ -1740,7 +1740,7 @@ elif "Media" in selected_page:
                 {"name": "OCM Cultural Categories", "size": "1.8 MB", "desc": "Outline of Cultural Materials reference"}
             ]
 
-            for pdf in pdf_resources:
+            for idx, pdf in enumerate(pdf_resources):
                 col1, col2, col3 = st.columns([3, 1, 1])
                 with col1:
                     st.markdown(f"**{pdf['name']}**")
@@ -1748,7 +1748,7 @@ elif "Media" in selected_page:
                 with col2:
                     st.caption(pdf['size'])
                 with col3:
-                    st.button(f"📥 Download", key=f"dl_{pdf['name'][:10]}")
+                    st.button(f"📥 Download", key=f"dl_pdf_{idx}")
 
         with download_categories[1]:
             st.markdown("#### 🎵 Audio Resources")
@@ -1760,7 +1760,7 @@ elif "Media" in selected_page:
                 {"name": "Ural-Batyr Epic Reading", "duration": "2:30:00", "desc": "Complete epic narration"}
             ]
 
-            for audio in audio_resources:
+            for idx, audio in enumerate(audio_resources):
                 col1, col2, col3 = st.columns([3, 1, 1])
                 with col1:
                     st.markdown(f"**{audio['name']}**")
@@ -1768,7 +1768,7 @@ elif "Media" in selected_page:
                 with col2:
                     st.caption(f"🕐 {audio['duration']}")
                 with col3:
-                    st.button(f"📥 Download", key=f"dla_{audio['name'][:10]}")
+                    st.button(f"📥 Download", key=f"dl_audio_{idx}")
 
         with download_categories[2]:
             st.markdown("#### 📖 Text Resources")
@@ -1780,7 +1780,7 @@ elif "Media" in selected_page:
                 {"name": "Memory Palace Map", "format": "JSON", "desc": "Loci data with Ibn Arabi connections"}
             ]
 
-            for text in text_resources:
+            for idx, text in enumerate(text_resources):
                 col1, col2, col3 = st.columns([3, 1, 1])
                 with col1:
                     st.markdown(f"**{text['name']}**")
@@ -1788,7 +1788,7 @@ elif "Media" in selected_page:
                 with col2:
                     st.caption(f"📄 {text['format']}")
                 with col3:
-                    st.button(f"📥 Download", key=f"dlt_{text['name'][:10]}")
+                    st.button(f"📥 Download", key=f"dl_text_{idx}")
 
     # === MEDIA TRANSCRIPT TAB ===
     with media_tab4:
@@ -2046,14 +2046,16 @@ elif "Sentence Builder" in selected_page:
     # Expanded word categories
     word_categories = {
         "👥 Pronouns": [],
+        "❓ Questions": [],
+        "🔢 Numbers": [],
+        "🎬 Verbs": [],
+        "📝 Adjectives": [],
         "🌿 Nature": [],
         "🎭 Culture": [],
         "👨‍👩‍👧 People": [],
         "🏛️ Places": [],
-        "💭 Concepts": [],
-        "🎬 Verbs": [],
-        "📝 Adjectives": [],
-        "🔢 Numbers": []
+        "🫀 Body": [],
+        "💭 Concepts": []
     }
 
     for word in words_data:
@@ -2068,6 +2070,8 @@ elif "Sentence Builder" in selected_page:
 
         if pos == 'pronoun':
             word_categories["👥 Pronouns"].append(bashkir)
+        elif pos == 'adverb':
+            word_categories["❓ Questions"].append(bashkir)
         elif pos == 'verb':
             word_categories["🎬 Verbs"].append(bashkir)
         elif pos in ['adjective', 'adj']:
@@ -2075,6 +2079,12 @@ elif "Sentence Builder" in selected_page:
         elif pos in ['number', 'numeral']:
             word_categories["🔢 Numbers"].append(bashkir)
         elif pos == 'noun':
+            # Check for body parts first (exact word match)
+            body_keywords = {'head', 'eye', 'ear', 'hand', 'foot', 'leg', 'heart', 'nose', 'mouth', 'finger', 'arm', 'face'}
+            english_words = set(english.replace('/', ' ').split())
+            if body_keywords & english_words:
+                word_categories["🫀 Body"].append(bashkir)
+                continue
             # Categorize nouns by OCM code or keywords
             categorized = False
 
@@ -2136,12 +2146,16 @@ elif "Sentence Builder" in selected_page:
                             english = word_data.get('english', '?') if word_data else '?'
 
                             with col:
+                                # Get IPA for pronunciation help
+                                ipa = word_data.get('ipa', '') if word_data else ''
                                 # Create a unique key for each word button
                                 btn_key = f"wb_{category[:3]}_{word_idx}_{word[:5] if len(word) >= 5 else word}"
-                                if st.button(f"**{word}**\n_{english}_", key=btn_key, use_container_width=True):
+                                if st.button(f"**{word}**\n{ipa}\n_{english}_", key=btn_key,
+                                           use_container_width=True, help=f"🔊 {ipa}"):
                                     st.session_state.builder_sentence.append({
                                         'word': word,
-                                        'english': english
+                                        'english': english,
+                                        'ipa': ipa
                                     })
                                     st.rerun()
 
@@ -2157,11 +2171,14 @@ elif "Sentence Builder" in selected_page:
 
     if st.session_state.builder_sentence:
         sentence_text = ' '.join([w['word'] for w in st.session_state.builder_sentence])
+        ipa_text = ' '.join([w.get('ipa', '') for w in st.session_state.builder_sentence])
         gloss_text = ' | '.join([w['english'] for w in st.session_state.builder_sentence])
 
         st.markdown(f"""
         <div class="word-card">
             <span class="bashkir-text">{sentence_text}</span>
+            <br>
+            <span class="ipa-text" style="color: #888; font-size: 0.9em;">{ipa_text}</span>
             <br><br>
             <small style="color: #666;">Gloss: {gloss_text}</small>
         </div>
