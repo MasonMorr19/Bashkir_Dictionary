@@ -8953,5 +8953,719 @@
       ],
       "significance": "Revolutionary history"
     }
+  },
+  {
+    "id": "word_192",
+    "bashkir": "бер",
+    "ipa": "[ber]",
+    "pos": "number",
+    "english": "one",
+    "russian": "один",
+    "memory_palace": {
+      "locus": "Ufa",
+      "bird": "Eagle",
+      "station": 1,
+      "mnemonic": "🦅 'BEAR!' One BEAR stands at the parliament! БЕР = one, like a lone BEAR guarding the constitution!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_193",
+    "bashkir": "ике",
+    "ipa": "[ike]",
+    "pos": "number",
+    "english": "two",
+    "russian": "два",
+    "memory_palace": {
+      "locus": "Shulgan-Tash",
+      "bird": "Crow",
+      "station": 1,
+      "mnemonic": "🐦⬛ 'EE-ke!' Two cave paintings! ICKY but beautiful — two ancient horses on the wall!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_194",
+    "bashkir": "өс",
+    "ipa": "[øs]",
+    "pos": "number",
+    "english": "three",
+    "russian": "три",
+    "memory_palace": {
+      "locus": "Yamantau",
+      "bird": "Anqa",
+      "station": 1,
+      "mnemonic": "🔥🕊️ 'ÖS!' Three peaks rise! The ÖS sounds like 'us' — three of us climb together!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_195",
+    "bashkir": "дүрт",
+    "ipa": "[dyrt]",
+    "pos": "number",
+    "english": "four",
+    "russian": "четыре",
+    "memory_palace": {
+      "locus": "Beloretsk",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'DÜRT!' Four hammers strike — DIRT flies! Four smiths forge as one!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_196",
+    "bashkir": "биш",
+    "ipa": "[biʃ]",
+    "pos": "number",
+    "english": "five",
+    "russian": "пять",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'BISH!' Five fingers hold the БАЛ jar! BISH-bash, five in a flash!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_197",
+    "bashkir": "алты",
+    "ipa": "[ɑltɤ]",
+    "pos": "number",
+    "english": "six",
+    "russian": "шесть",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'AL-tı!' Six guests arrive — ALL TEA is served! АЛТЫ = six cups of hospitality!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_198",
+    "bashkir": "ете",
+    "ipa": "[ete]",
+    "pos": "number",
+    "english": "seven",
+    "russian": "семь",
+    "memory_palace": {
+      "locus": "SevenGirls",
+      "bird": "Star Maiden",
+      "station": 1,
+      "mnemonic": "🌟 'YE-te!' Seven girls become seven stars! ETE = YETI? No, SEVEN maidens escaping!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_199",
+    "bashkir": "һигеҙ",
+    "ipa": "[higeҙ]",
+    "pos": "number",
+    "english": "eight",
+    "russian": "восемь",
+    "memory_palace": {
+      "locus": "Shikhan",
+      "bird": "Mountain Spirit",
+      "station": 1,
+      "mnemonic": "⛰️ 'hi-GEZ!' Eight ancient reefs! HI-GEZ sounds like 'he gets' — he gets EIGHT!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_200",
+    "bashkir": "туғыҙ",
+    "ipa": "[tuʁɤҙ]",
+    "pos": "number",
+    "english": "nine",
+    "russian": "девять",
+    "memory_palace": {
+      "locus": "TwoFountains",
+      "bird": "Water Bearer",
+      "station": 1,
+      "mnemonic": "⛲ 'tu-GHIZ!' Nine drops splash! TOO GEEZ that's a lot — NINE!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_201",
+    "bashkir": "ун",
+    "ipa": "[un]",
+    "pos": "number",
+    "english": "ten",
+    "russian": "десять",
+    "memory_palace": {
+      "locus": "Ufa",
+      "bird": "Eagle",
+      "station": 1,
+      "mnemonic": "🦅 'UN!' Ten fingers raised in parliament! UN like 'one' but it's TEN! Full hands!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_202",
+    "bashkir": "аҡ",
+    "ipa": "[ɑq]",
+    "pos": "adjective",
+    "english": "white",
+    "russian": "белый",
+    "memory_palace": {
+      "locus": "Yamantau",
+      "bird": "Anqa",
+      "station": 1,
+      "mnemonic": "🔥🕊️ 'AK!' The АҠ snow covers the peak! АҠбуҙат — the WHITE horse! АК = ACK, so white it's blinding!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_203",
+    "bashkir": "ҡара",
+    "ipa": "[qɑrɑ]",
+    "pos": "adjective",
+    "english": "black",
+    "russian": "чёрный",
+    "memory_palace": {
+      "locus": "Shulgan-Tash",
+      "bird": "Crow",
+      "station": 1,
+      "mnemonic": "🐦⬛ 'KA-ra!' The KARA Crow is BLACK as the cave! ҚАРА = CARA (face) painted BLACK!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_204",
+    "bashkir": "ҡыҙыл",
+    "ipa": "[qɤҙɤl]",
+    "pos": "adjective",
+    "english": "red",
+    "russian": "красный",
+    "memory_palace": {
+      "locus": "Beloretsk",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'kı-ZIL!' RED-hot metal! ҚЫЗЫЛ glows CRIMSON in the forge! Like SIZZLE!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_205",
+    "bashkir": "һары",
+    "ipa": "[hɑrɤ]",
+    "pos": "adjective",
+    "english": "yellow",
+    "russian": "жёлтый",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'HA-rı!' ҺАРЫ honey is YELLOW gold! HURRY to taste the YELLOW sweetness!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_206",
+    "bashkir": "зәңгәр",
+    "ipa": "[zæŋgær]",
+    "pos": "adjective",
+    "english": "blue",
+    "russian": "синий/голубой",
+    "memory_palace": {
+      "locus": "Shulgan-Tash",
+      "bird": "Crow",
+      "station": 1,
+      "mnemonic": "🐦⬛ 'zan-GAR!' The ЗӘҢГӘР sky reflects in the cave pool! ZANG like a GONG — BLUE vibrations!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_207",
+    "bashkir": "баш",
+    "ipa": "[bɑʃ]",
+    "pos": "noun",
+    "english": "head",
+    "russian": "голова",
+    "memory_palace": {
+      "locus": "Ufa",
+      "bird": "Eagle",
+      "station": 1,
+      "mnemonic": "🦅 'BASH!' BASH your HEAD thinking about grammar! БАШ = head, the start of БАШҠОРТ!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_208",
+    "bashkir": "күҙ",
+    "ipa": "[kyҙ]",
+    "pos": "noun",
+    "english": "eye",
+    "russian": "глаз",
+    "memory_palace": {
+      "locus": "Shulgan-Tash",
+      "bird": "Crow",
+      "station": 1,
+      "mnemonic": "🐦⬛ 'KÜZ!' The Crow's КҮҘ sees all in the dark! COZY little EYES watching!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_209",
+    "bashkir": "ҡулаҡ",
+    "ipa": "[qulɑq]",
+    "pos": "noun",
+    "english": "ear",
+    "russian": "ухо",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'ku-LAK!' ҚУЛАҚ hears the kuray! COOL-AK like headphones for your EARS!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_210",
+    "bashkir": "ҡул",
+    "ipa": "[qul]",
+    "pos": "noun",
+    "english": "hand",
+    "russian": "рука",
+    "memory_palace": {
+      "locus": "Beloretsk",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'KUL!' The craftsman's ҚУЛ shapes metal! COOL HANDS at work! QUL = HAND!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_211",
+    "bashkir": "аяҡ",
+    "ipa": "[ɑjɑq]",
+    "pos": "noun",
+    "english": "foot/leg",
+    "russian": "нога",
+    "memory_palace": {
+      "locus": "Yamantau",
+      "bird": "Anqa",
+      "station": 1,
+      "mnemonic": "🔥🕊️ 'a-YAK!' Your АЯҚ climbs the mountain! A-YAK sounds like 'kayak' but it's your FEET walking!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_212",
+    "bashkir": "йөрәк",
+    "ipa": "[jøræk]",
+    "pos": "noun",
+    "english": "heart",
+    "russian": "сердце",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'yö-RAK!' Your ЙӨРӘК beats with love! YO-ROCK — your heart ROCKS with passion!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_213",
+    "bashkir": "һөйләү",
+    "ipa": "[højlæy]",
+    "pos": "verb",
+    "english": "to speak/tell",
+    "russian": "говорить/рассказывать",
+    "memory_palace": {
+      "locus": "Ufa",
+      "bird": "Eagle",
+      "station": 1,
+      "mnemonic": "🦅 'höy-LAU!' The Eagle ҺӨЙЛӘҮ teaches! HOY-LAU — 'hey, LAW!' Speaking about rights!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_214",
+    "bashkir": "уҡыу",
+    "ipa": "[uqɤu]",
+    "pos": "verb",
+    "english": "to read/study",
+    "russian": "читать/учиться",
+    "memory_palace": {
+      "locus": "Ufa",
+      "bird": "Eagle",
+      "station": 1,
+      "mnemonic": "🦅 'u-KIU!' Students УҚЫУ at school! 'You Q!' — YOU QUEUE up to READ and STUDY!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_215",
+    "bashkir": "яҙыу",
+    "ipa": "[jɑҙɤu]",
+    "pos": "verb",
+    "english": "to write",
+    "russian": "писать",
+    "memory_palace": {
+      "locus": "Ufa",
+      "bird": "Eagle",
+      "station": 1,
+      "mnemonic": "🦅 'ya-ZIU!' ЯҘЫУ your name! 'YA ZOO!' — write about the zoo! WRITE it down!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_216",
+    "bashkir": "эшләү",
+    "ipa": "[ɛʃlæy]",
+    "pos": "verb",
+    "english": "to work/make",
+    "russian": "работать/делать",
+    "memory_palace": {
+      "locus": "Beloretsk",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'esh-LAU!' The smith ЭШЛӘҮ forges! 'ASH-LAW' — work turns ore to ash and steel!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_217",
+    "bashkir": "йоҡлау",
+    "ipa": "[joqlɑu]",
+    "pos": "verb",
+    "english": "to sleep",
+    "russian": "спать",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'yok-LAU!' Time to ЙОҚЛАУ! 'YOLK-LAU' — like an egg, curled up SLEEPING!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_218",
+    "bashkir": "эсеү",
+    "ipa": "[ɛsey]",
+    "pos": "verb",
+    "english": "to drink",
+    "russian": "пить",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'e-SEU!' ЭСЕҮ your tea! 'He SEW?' No, DRINK! Sip the кымыҙ!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_219",
+    "bashkir": "күреү",
+    "ipa": "[kyrey]",
+    "pos": "verb",
+    "english": "to see",
+    "russian": "видеть",
+    "memory_palace": {
+      "locus": "Shulgan-Tash",
+      "bird": "Crow",
+      "station": 1,
+      "mnemonic": "🐦⬛ 'kü-REU!' The Crow КҮРЕҮ everything! 'COO-RAY!' — SEE the ray of light in the cave!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_220",
+    "bashkir": "ишетеү",
+    "ipa": "[iʃetey]",
+    "pos": "verb",
+    "english": "to hear",
+    "russian": "слышать",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'i-she-TEU!' ИШЕТЕҮ the kuray! 'EACH-a-TOO!' — HEAR each note!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_221",
+    "bashkir": "бүләк биреү",
+    "ipa": "[bylæk birey]",
+    "pos": "verb",
+    "english": "to give a gift",
+    "russian": "дарить",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'bü-LAK bi-REU!' БҮЛӘК БИРЕҮ — 'BLUE LAKE BUREAU!' — the gift-giving office! GIVE presents!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_222",
+    "bashkir": "кем",
+    "ipa": "[kem]",
+    "pos": "pronoun",
+    "english": "who",
+    "russian": "кто",
+    "memory_palace": {
+      "locus": "Ufa",
+      "bird": "Eagle",
+      "station": 1,
+      "mnemonic": "🦅 'KEM!' WHO is that? Like 'came' — KEM came? WHO arrived?"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_223",
+    "bashkir": "нимә",
+    "ipa": "[nimæ]",
+    "pos": "pronoun",
+    "english": "what",
+    "russian": "что",
+    "memory_palace": {
+      "locus": "Ufa",
+      "bird": "Eagle",
+      "station": 1,
+      "mnemonic": "🦅 'ni-MA!' WHAT is this? 'NEE-ma!' — WHAT does nee-ma mean? WHAT!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_224",
+    "bashkir": "ҡайҙа",
+    "ipa": "[qɑjҙɑ]",
+    "pos": "adverb",
+    "english": "where",
+    "russian": "где",
+    "memory_palace": {
+      "locus": "Yamantau",
+      "bird": "Anqa",
+      "station": 1,
+      "mnemonic": "🔥🕊️ 'KAY-za!' WHERE is the summit? 'KAYAK-where?' — WHERE do I kayak? WHERE!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_225",
+    "bashkir": "ҡасан",
+    "ipa": "[qɑsɑn]",
+    "pos": "adverb",
+    "english": "when",
+    "russian": "когда",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'ka-SAN!' WHEN is the festival? 'COUSIN!' — WHEN does cousin arrive? WHEN!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_226",
+    "bashkir": "нисек",
+    "ipa": "[nisek]",
+    "pos": "adverb",
+    "english": "how",
+    "russian": "как",
+    "memory_palace": {
+      "locus": "Beloretsk",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'ni-SEK!' HOW do you forge? 'KNEE-SICK?' — HOW is your knee? HOW!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_227",
+    "bashkir": "ни өсөн",
+    "ipa": "[ni øsøn]",
+    "pos": "adverb",
+    "english": "why",
+    "russian": "почему/зачем",
+    "memory_palace": {
+      "locus": "Shulgan-Tash",
+      "bird": "Crow",
+      "station": 1,
+      "mnemonic": "🐦⬛ 'ni ö-SÖN!' WHY paint the caves? 'NEE OH SON!' — WHY, oh son, WHY!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_228",
+    "bashkir": "нисә",
+    "ipa": "[nisæ]",
+    "pos": "adverb",
+    "english": "how many/how much",
+    "russian": "сколько",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'ni-SA!' HOW MANY guests? 'KNEE-SAW!' — HOW MUCH did the knee-saw cost?"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_229",
+    "bashkir": "ҡайтыу",
+    "ipa": "[qɑjtɤu]",
+    "pos": "verb",
+    "english": "to return/come back",
+    "russian": "возвращаться",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'kay-TIU!' ҚАЙТЫУ home! 'KAY-choo!' — bless you, RETURN home safely!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_230",
+    "bashkir": "булдырыу",
+    "ipa": "[buldɤrɤu]",
+    "pos": "verb",
+    "english": "to be able/can",
+    "russian": "мочь/уметь",
+    "memory_palace": {
+      "locus": "Yamantau",
+      "bird": "Anqa",
+      "station": 1,
+      "mnemonic": "🔥🕊️ 'bul-dı-RIU!' You CAN climb! БУЛДЫРЫУ = 'BOLD-er-YOU!' — YOU are BOLD, you CAN!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_231",
+    "bashkir": "белеү",
+    "ipa": "[beley]",
+    "pos": "verb",
+    "english": "to know",
+    "russian": "знать",
+    "memory_palace": {
+      "locus": "Ufa",
+      "bird": "Eagle",
+      "station": 1,
+      "mnemonic": "🦅 'be-LEU!' The Eagle БЕЛЕҮ all! 'BELIEVE!' — to KNOW is to BELIEVE!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_232",
+    "bashkir": "һағыныу",
+    "ipa": "[hɑʁɤnɤu]",
+    "pos": "verb",
+    "english": "to miss/long for",
+    "russian": "скучать/тосковать",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'ha-ghı-NIU!' I ҺАҒЫНЫУ my family! 'SIGH-a-NEW!' — MISS them so, LONG for home!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
+  },
+  {
+    "id": "word_233",
+    "bashkir": "йәрәтеү",
+    "ipa": "[jærætey]",
+    "pos": "verb",
+    "english": "to love/like",
+    "russian": "любить",
+    "memory_palace": {
+      "locus": "Bizhbulyak",
+      "bird": "Ringdove",
+      "station": 1,
+      "mnemonic": "🕊️ 'ya-RA-teu!' I ЙӘРӘТЕҮ you! 'YA-RATE-you!' — I RATE you highly, I LOVE you!"
+    },
+    "cultural_context": {
+      "ocm_codes": []
+    }
   }
 ]
